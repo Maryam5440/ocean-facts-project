@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ocean - Amazing Facts</title>
+</head>
+
+<body>
+
+    <h1>Amazing Facts About the World's Oceans</h1>
+
+    <main>
+        <section>
+            <h2>The Deepest Depths</h2>
+            <p>The ocean floor holds some of the most mysterious and extreme environments on Earth, defined by deep
+                trenches.</p>
+
+            <h3>The Deepest Trenches</h3>
+            <ul>
+                <li>The Mariana Trench (The Challenger Deep).</li>
+                <li>The Puerto Rico Trench.</li>
+                <li>The Java Trench.</li>
+            </ul>
+        </section>
+
+        <article>
+            <h2>Marine Life and Ecosystems</h2>
+
+            <figure>
+                <img src="images/blue-whale.jpg"
+                    alt="A massive blue whale swimming near the ocean surface, showing its size." width="400">
+                <figcaption>The Blue Whale, the largest animal on the planet.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/coral-reef.png"
+                    alt="A vibrant, colorful coral reef with various species of tropical fish." width="400">
+                <figcaption>Coral reefs are often called the rainforests of the sea.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/ocean-currents.gif"
+                    alt="An animated diagram illustrating the major global ocean current patterns." width="400">
+                <figcaption>Ocean currents distribute heat and nutrients globally.</figcaption>
+            </figure>
+
+        </article>
+    </main>
+
+    <footer>
+        <p>Source for facts:</p>
+        <a href="https://ocean.nationalgeographic.com/ocean/" target="_blank">Read More on National Geographic</a>
+    </footer>
+
+<script>
+    const coursera_getParentTargetDomain = function() {
+      if (location.ancestorOrigins && location.ancestorOrigins[0]) {
+        return location.ancestorOrigins[0];
+      }
+      return "https://www.coursera.org";
+    };
+    </script>
+<script>
+    if (window.parent !== window) {
+      (function() {
+        var historyWrapper = function(functionType) {
+          var whichFunc = history[functionType];
+          return function() {
+            var response = whichFunc.apply(this, arguments);
+            var eventRes = new Event(functionType);
+            eventRes.arguments = arguments;
+            window.dispatchEvent(eventRes);
+            return response;
+          };
+        };
+        history.pushState = historyWrapper("pushState");
+        history.replaceState = historyWrapper("replaceState");
+        const sendInnerFrameUrl = function() {
+          window.parent.postMessage({'innerFrameUrl': window.location.href, 'fromInnerFrame': true}, coursera_getParentTargetDomain());
+        };
+        window.addEventListener("pushState",    sendInnerFrameUrl);
+        window.addEventListener("replaceState", sendInnerFrameUrl);
+        window.addEventListener("popstate",     sendInnerFrameUrl);
+        window.addEventListener("hashchange",   sendInnerFrameUrl);
+      })();
+    }
+    </script>
+<script>
+    if (window.parent !== window) {
+      window.parent.postMessage({'innerFrameUrl': window.location.href, 'fromInnerFrame': true}, coursera_getParentTargetDomain());
+    }
+    </script>
+<script>
+    if (window.parent !== window) {
+      (function() {
+        function throttle(callback, limit) {
+          var waiting = false;                      // Initially, we're not waiting
+          return function () {                      // We return a throttled function
+            if (!waiting) {                         // If we're not waiting
+              callback.apply(this, arguments);      // Execute users function
+              waiting = true;                       // Prevent future invocations
+              setTimeout(function () {              // After a period of time
+                  waiting = false;                  // And allow future invocations
+              }, limit);
+            }
+          }
+        }
+
+        const notify = (userActionType) => {
+          window.parent.postMessage({'isActive': true, 'fromInnerFrame': true, 'userActionType': userActionType}, coursera_getParentTargetDomain());
+        };
+
+        const throttledNotifyKeyPress = throttle(() => notify('key_press'), 10000);
+        const throttledNotifyMouseMovement = throttle(() => notify('mouse_movement'), 10000);
+        const throttledNotifyClick = throttle(() => notify('key_press'), 10000);
+
+        window.addEventListener('keydown', throttledNotifyKeyPress);
+        window.addEventListener('mousemove', throttledNotifyMouseMovement);
+        window.addEventListener('click', throttledNotifyClick);
+      })();
+    }
+    </script></body>
+
+</html>
